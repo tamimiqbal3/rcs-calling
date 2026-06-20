@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Helpers
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { 
+      return request.resource.data; 
+    }
+    
+    function existing() { 
+      return resource.data; 
+    }
+    
+    function isValidContactStatus(data) {
+      return (
+        (!data.keys().hasAny(['called']) || data.called is bool) &&
+        (!data.keys().hasAny(['messaged']) || data.messaged is bool)
+      );
+    }
+    
+    match /contacts_status/{id} {
+      allow read: if true;
+      
+      allow create: if (
+        isValidId(id) && 
+        isValidContactStatus(incoming())
+      );
+      
+      allow update: if (
+        isValidId(id) && 
+        isValidContactStatus(incoming()) && 
+        incoming().diff(existing()).affectedKeys().hasOnly(['called', 'messaged'])
+      );
+      
+      allow delete: if (
+        isValidId(id)
+      );
+    }
+  }
+}

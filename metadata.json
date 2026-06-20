@@ -1,0 +1,6 @@
+{
+  "name": "Collegiate School 200 Years Campaign",
+  "description": "Call and WhatsApp campaign manager for Rajshahi Collegiate School's 200 years celebrations on June 26, 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

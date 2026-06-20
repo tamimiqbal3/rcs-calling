@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "ContactStatus": {
+      "title": "ContactStatus",
+      "description": "Indicates whether a contact has been called and/or messaged via WhatsApp",
+      "type": "object",
+      "properties": {
+        "called": {
+          "type": "boolean",
+          "description": "Flag showing if the contact was successfully called"
+        },
+        "messaged": {
+          "type": "boolean",
+          "description": "Flag showing if a WhatsApp invitation was dispatched"
+        }
+      },
+      "required": []
+    }
+  },
+  "firestore": {
+    "/contacts_status/{id}": {
+      "schema": "ContactStatus",
+      "description": "Stores realtime reach-out progress for each school alumnus"
+    }
+  }
+}
